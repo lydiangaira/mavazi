@@ -38,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                 ),
 
-                SizedBox(height: 16),
+                SizedBox(height: 14),
 
                 TextFormField(
                   controller: _emailController,
@@ -118,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   child: Text("Sign Up"),)
                 ],
-                )
+                ),
               ],
             ),
           ),
