@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mavazi/models/product_card.dart';
+import 'package:mavazi/models/product.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,8 +13,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   String _tabTitle = "Home";
 
-  final List<Widget> _tabs = [_HOmeTab(), _orderTab(), _ProfileTab()];
-  final List<String> _titles = ['HOme', 'Orders', 'Profile'];
+  final List<Widget> _tabs = [ _HomeTab(), _OrdersTab(), _ProfileTab() ];
+  final List<String> _titles = ['Home', 'Orders', 'Profile'];
 
   void _onItemTapped(int index) {
     setState(() {
@@ -54,14 +56,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _HOmeTab extends StatelessWidget {
+class _HomeTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("HOME"));
+    return ListView.builder(
+      itemCount: dummyProducts.length,
+      itemBuilder: (context, index) {
+        var product = dummyProducts[index];
+        return ProductCard(product: product);
+      },
+    );
   }
 }
 
-class _orderTab extends StatelessWidget {
+class _OrdersTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(child: Text("Orders"));
